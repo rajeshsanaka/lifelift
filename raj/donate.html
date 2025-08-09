@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life Lift</title>
+    <meta name="description" content="Donate securely to verified NGOs on HopeBridge." />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <div class="navbar-wrap">
+      <div class="container navbar" role="navigation" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><img src="./src/logo.png"></div>
+          <span>Life Lift</span>
+        </div>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <nav id="nav-menu" class="nav-links">
+          <a href="landingPage.html">Home</a>
+          <a href="donate.html">Donate</a>
+          <a href="history.html">Transaction History</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="faqs.html">FAQs</a>
+          <a href="donate.html" class="cta-btn">Donate Now</a>
+        </nav>
+      </div>
+    </div>
+
+    <section id="donate" class="section">
+      <div class="container">
+        <h2>Donate</h2>
+        <p class="lead">Choose an amount and a cause. 100% goes to field programs. You receive an instant acknowledgement.</p>
+        <div class="card">
+          <form id="donation-form" novalidate>
+            <div class="row">
+              <div>
+                <label for="donor-name">Full Name</label>
+                <input id="donor-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="donor-email">Email</label>
+                <input id="donor-email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="amount">Amount (Rs)</label>
+                <input id="amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="50" required />
+                <div class="help">Every contribution matters. Minimum ₹1.</div>
+              </div>
+              <div>
+                <label for="ngo">NGO / Cause</label>
+                <select id="ngo" name="ngo" required>
+                  <option value="" disabled selected>Select an NGO</option>
+                  <option>Education For All</option>
+                  <option>Healthy Hearts Foundation</option>
+                  <option>Relief & Resilience</option>
+                  <option>Women In Tech</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="method">Payment Method</label>
+                <select id="method" name="method" required>
+                  <option value="" disabled selected>Select a method</option>
+                  <option>Card</option>
+                  <option>UPI</option>
+                </select>
+              </div>
+              <div>
+                <label for="frequency">Frequency</label>
+                <select id="frequency" name="frequency" required>
+                  <option>One-time</option>
+                  <option>Monthly</option>
+                  <option>Quarterly</option>
+                  <option>Annually</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label for="note">Message (optional)</label>
+                <textarea id="note" name="note" placeholder="Add a note for the NGO (optional)"></textarea>
+              </div>
+              <div id="upi-section" class="hidden" aria-live="polite">
+                <label class="sr-only" for="upi-qr">UPI QR</label>
+                <div class="qr-wrap" style="display: grid; place-items: center; gap: 8px; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 12px; background: #f8fafc;">
+                  <img id="upi-qr" src="./src/upi.jpg" data-upi-vpa="yourvpa@upi" data-upi-name="HopeBridge" alt="UPI QR code for payment" style="max-width: 220px; height: auto;" />
+                  <div class="help">Scan this QR for payment</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="card-fields" class="hidden" aria-live="polite">
+              <div class="row">
+                <div>
+                  <label for="card-name">Cardholder Name</label>
+                  <input id="card-name" name="cardName" type="text" placeholder="Name on card" autocomplete="cc-name" />
+                </div>
+                <div>
+                  <label for="card-number">Card Number</label>
+                  <input id="card-number" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" pattern="[\d\s]{12,23}" />
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="expiry">Expiry (MM/YY)</label>
+                  <input id="expiry" name="expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" pattern="^(0[1-9]|1[0-2])\/\d{2}$" />
+                </div>
+                <div>
+                  <label for="cvv">CVV</label>
+                  <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="*" pattern="^\d{3,4}$" />
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Donate Securely</button>
+              <div id="donation-msg" class="notice success hidden" role="status" aria-live="polite">Thank you! Your donation has been recorded.</div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <!-- Logo & Description -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="./src/logo.png" alt="GiveTogether Logo">
+            <span>GiveTogether</span>
+          </div>
+          <p>Connecting hearts, building communities. Join us in making a lasting impact through transparent, verified charitable giving.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+    
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">How it Works</a></li>
+            <li><a href="#">Browse Campaigns</a></li>
+            <li><a href="#">Start Fundraising</a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+    
+        <!-- For NGOs -->
+        <div class="footer-section">
+          <h4>For NGOs</h4>
+          <ul>
+            <li><a href="#">Register Organization</a></li>
+            <li><a href="#">Verification Process</a></li>
+            <li><a href="#">Best Practices</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Partner Support</a></li>
+          </ul>
+        </div>
+    
+        <!-- Contact -->
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:hello@givetogether.org">hello@givetogether.org</a></li>
+            <li>+1 (555) 123-4567</li>
+            <li>San Francisco, CA</li>
+          </ul>
+        </div>
+      </div>
+    
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p>© 2025 GiveTogether. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/app1.js">
+
+
+
+    </script>
+  </body>
+  </html>

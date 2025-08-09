@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Donation Platform</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .user-container {
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        
+        .user-header {
+            background: var(--card);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .user-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .user-welcome {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .user-info h1 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+        
+        .user-info p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .user-nav {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .user-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .user-nav a:hover, .user-nav a.active {
+            color: var(--primary-strong);
+            background: #eaf2ff;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .logout-btn:hover {
+            filter: brightness(1.1);
+        }
+        
+        .user-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-card .icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 8px;
+            color: var(--text);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .stat-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .user-sections {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+        
+        .user-section {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.25rem;
+        }
+        
+        .section-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-small:hover {
+            background: #f1f5f9;
+            border-color: var(--primary);
+        }
+        
+        .btn-primary-small {
+            background: var(--primary-strong);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary-small:hover {
+            filter: brightness(1.1);
+        }
+        
+        .donation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .donation-item:last-child {
+            border-bottom: none;
+        }
+        
+        .donation-info h4 {
+            margin: 0 0 4px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        
+        .donation-info p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .donation-amount {
+            font-weight: 700;
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+        
+        .donation-status {
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .status-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .favorite-org {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .favorite-org:last-child {
+            border-bottom: none;
+        }
+        
+        .org-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .org-info h4 {
+            margin: 0 0 2px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .org-info p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        
+        .quick-actions {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .action-card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .action-card:hover {
+            background: #eaf2ff;
+            border-color: var(--primary);
+        }
+        
+        .action-card h4 {
+            margin: 0 0 4px;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        
+        .action-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+        }
+        
+        .empty-state h3 {
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+        
+        .empty-state p {
+            margin: 0 0 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .user-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="user-container">
+        <header class="user-header">
+            <div class="user-header-content">
+                <div class="user-welcome">
+                    <div class="user-avatar" id="user-avatar">J</div>
+                    <div class="user-info">
+                        <h1>Welcome back, <span id="user-name">John</span>!</h1>
+                        <p>Thank you for making a difference</p>
+                    </div>
+                </div>
+                <nav class="user-nav">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#donations">My Donations</a>
+                    <a href="#profile">Profile</a>
+                    <a href="#favorites">Favorites</a>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="user-main">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon">💰</div>
+                    <h3>₹1,250</h3>
+                    <p>Total Donated</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🎯</div>
+                    <h3>12</h3>
+                    <p>Donations Made</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">❤️</div>
+                    <h3>8</h3>
+                    <p>Organizations Supported</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">⭐</div>
+                    <h3>5</h3>
+                    <p>Favorite Organizations</p>
+                </div>
+            </div>
+
+            <div class="user-sections">
+                <!-- Main Content -->
+                <div class="user-section">
+                    <div class="section-header">
+                        <h2>Recent Donations</h2>
+                        <div class="section-actions">
+                            <button class="btn-small">View All</button>
+                            <button class="btn-small btn-primary-small" onclick="window.location.href='donate.html'">Make Donation</button>
+                        </div>
+                    </div>
+
+                    <div id="donations-list">
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Education For All</h4>
+                                <p>January 15, 2024 • One-time donation</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="donation-amount">₹100</div>
+                                <div class="donation-status status-success">Success</div>
+                            </div>
+                        </div>
+                        
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Health Care Initiative</h4>
+                                <p>January 10, 2024 • Monthly recurring</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="donation-amount">₹50</div>
+                                <div class="donation-status status-success">Success</div>
+                            </div>
+                        </div>
+                        
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Community Helpers</h4>
+                                <p>January 5, 2024 • One-time donation</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="donation-amount">₹75</div>
+                                <div class="donation-status status-success">Success</div>
+                            </div>
+                        </div>
+                        
+                        <div class="donation-item">
+                            <div class="donation-info">
+                                <h4>Food Bank Network</h4>
+                                <p>December 28, 2023 • One-time donation</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="donation-amount">₹200</div>
+                                <div class="donation-status status-success">Success</div>
+                            </div>
+                        </div>
+
+                        <a href="./src/report.pdf" download><button class="btn-small" >Export Report</button></a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="user-section">
+                    <div class="section-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+
+                    <div class="quick-actions">
+                        <div class="action-card" onclick="window.location.href='donate.html'">
+                            <h4>Make a Donation</h4>
+                            <p>Support a cause you care about</p>
+                        </div>
+                        
+                        <div class="action-card" onclick="window.location.href='donarpages/community.html'">
+                            <h4>Browse Organizations</h4>
+                            <p>Discover new causes to support</p>
+                        </div>
+                        
+                        <div class="action-card" onclick="editProfile()">
+                            <h4>Update Profile</h4>
+                            <p>Keep your information current</p>
+                        </div>
+                        
+                        <div class="action-card" onclick="viewHistory()">
+                            <h4>Donation History</h4>
+                            <p>View all your past donations</p>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <h2>Favorite Organizations</h2>
+                    </div>
+
+                    <div id="favorites-list">
+                        <div class="favorite-org">
+                            <div class="org-avatar">EF</div>
+                            <div class="org-info">
+                                <h4>Education For All</h4>
+                                <p>Education • 5 donations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="favorite-org">
+                            <div class="org-avatar">HC</div>
+                            <div class="org-info">
+                                <h4>Health Care Initiative</h4>
+                                <p>Healthcare • 3 donations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="favorite-org">
+                            <div class="org-avatar">CH</div>
+                            <div class="org-info">
+                                <h4>Community Helpers</h4>
+                                <p>Community • 2 donations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="favorite-org">
+                            <div class="org-avatar">FB</div>
+                            <div class="org-info">
+                                <h4>Food Bank Network</h4>
+                                <p>Food Security • 1 donation</p>
+                            </div>
+                        </div>
+                        
+                        <div class="favorite-org">
+                            <div class="org-avatar">WS</div>
+                            <div class="org-info">
+                                <h4>Water Solutions</h4>
+                                <p>Water • 1 donation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        function checkUserAuth() {
+            const userRole = localStorage.getItem('userRole');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (!userRole || userRole !== 'user' || !userEmail) {
+                alert('Access denied. Please login as user.');
+                window.location.href = 'loginpage.html';
+                return;
+            }
+            
+            // Load user data
+            loadUserData();
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const userAccount = localStorage.getItem('userAccount');
+            if (userAccount) {
+                const userData = JSON.parse(userAccount);
+                const firstName = userData.firstname || 'User';
+                const lastName = userData.lastname || '';
+                
+                document.getElementById('user-name').textContent = firstName;
+                document.getElementById('user-avatar').textContent = firstName.charAt(0).toUpperCase();
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'loginpage.html';
+        }
+
+        // Navigation
+        document.querySelectorAll('.user-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.user-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // In a real app, this would load different content
+                alert(`Loading ${this.textContent} section...`);
+            });
+        });
+
+        // Quick action functions
+        function editProfile() {
+            alert('Opening profile editor...');
+        }
+
+        function viewHistory() {
+            alert('Loading donation history...');
+        }
+
+        // Initialize
+        checkUserAuth();
+    </script>
+</body>
+</html>

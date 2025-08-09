@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Donation Platform</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .auth-header h1 {
+            font-size: 2rem;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+        
+        .auth-header p {
+            color: var(--muted);
+            margin: 0;
+        }
+        
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .role-option {
+            padding: 16px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+        
+        .role-option:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+        
+        .role-option.selected {
+            border-color: var(--primary-strong);
+            background: #eaf2ff;
+            color: var(--primary-strong);
+        }
+        
+        .role-option h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        
+        .role-option p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        
+        .role-option.selected p {
+            color: var(--primary-strong);
+        }
+        
+        .auth-form {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .form-group {
+            display: grid;
+            gap: 6px;
+        }
+        
+        .form-group label {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        
+        .form-group input {
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-strong);
+            box-shadow: var(--ring);
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .password-toggle input {
+            padding-right: 50px;
+        }
+        
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        
+        .toggle-btn:hover {
+            color: var(--primary-strong);
+            background: #f1f5f9;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+        
+        .login-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .auth-footer a {
+            color: var(--primary-strong);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        
+        .back-link:hover {
+            color: var(--primary-strong);
+        }
+        
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 24px;
+            }
+            
+            .role-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <a href="landingPage.html" class="back-link">
+                ← Back to Home
+            </a>
+            
+            <div class="auth-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account to continue</p>
+            </div>
+            
+            <div class="role-selector">
+                <div class="role-option" data-role="user">
+                    <h3>User</h3>
+                    <p>Donor</p>
+                </div>
+                <div class="role-option" data-role="client">
+                    <h3>Client</h3>
+                    <p>Organization</p>
+                </div>
+                <div class="role-option" data-role="admin">
+                    <h3>Admin</h3>
+                    <p>Platform Admin</p>
+                </div>
+            </div>
+            
+            <div class="error-message" id="error-message"></div>
+            <div class="success-message" id="success-message"></div>
+            
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        <button type="button" class="toggle-btn" id="toggle-password">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn" id="login-btn" disabled>
+                    Sign In
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+                <p><a href="#" id="forgot-password">Forgot your password?</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Role selection
+        const roleOptions = document.querySelectorAll('.role-option');
+        const loginBtn = document.getElementById('login-btn');
+        let selectedRole = null;
+
+        roleOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                roleOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedRole = option.dataset.role;
+                loginBtn.disabled = false;
+                loginBtn.textContent = `Sign In as ${option.querySelector('h3').textContent}`;
+            });
+        });
+
+        // Password toggle
+        const toggleBtn = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        toggleBtn.addEventListener('click', () => {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            toggleBtn.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        // Form submission
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!selectedRole) {
+                showError('Please select a role');
+                return;
+            }
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            // Simulate login process
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+
+            setTimeout(() => {
+                // Check credentials based on role
+                const isValid = validateCredentials(email, password, selectedRole);
+                
+                if (isValid) {
+                    showSuccess('Login successful! Redirecting...');
+                    // Store user session
+                    localStorage.setItem('userRole', selectedRole);
+                    localStorage.setItem('userEmail', email);
+                    
+                    // Redirect based on role
+                    setTimeout(() => {
+                        switch(selectedRole) {
+                            case 'user':
+                                window.location.href = 'user-dashboard.html';
+                                break;
+                            case 'client':
+                                window.location.href = 'client-dashboard.html';
+                                break;
+                            case 'admin':
+                                window.location.href = 'admin-dashboard.html';
+                                break;
+                        }
+                    }, 1500);
+                } else {
+                    showError('Invalid credentials. Please try again.');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = `Sign In as ${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}`;
+                }
+            }, 1500);
+        });
+
+        function validateCredentials(email, password, role) {
+            // Demo credentials - in real app, this would be server-side validation
+            const demoCredentials = {
+                user: { email: 'user@example.com', password: 'user123' },
+                client: { email: 'client@example.com', password: 'client123' },
+                admin: { email: 'admin@example.com', password: 'admin123' }
+            };
+
+            const credentials = demoCredentials[role];
+            return email === credentials.email && password === credentials.password;
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+
+        // Forgot password
+        document.getElementById('forgot-password').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Password reset functionality would be implemented here. Please contact support.');
+        });
+    </script>
+</body>
+</html>

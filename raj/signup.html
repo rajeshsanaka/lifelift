@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Donation Platform</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 520px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .auth-header h1 {
+            font-size: 2rem;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+        
+        .auth-header p {
+            color: var(--muted);
+            margin: 0;
+        }
+        
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .role-option {
+            padding: 16px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+        
+        .role-option:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+        
+        .role-option.selected {
+            border-color: var(--primary-strong);
+            background: #eaf2ff;
+            color: var(--primary-strong);
+        }
+        
+        .role-option h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        
+        .role-option p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        
+        .role-option.selected p {
+            color: var(--primary-strong);
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .auth-form {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .form-group {
+            display: grid;
+            gap: 6px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-strong);
+            box-shadow: var(--ring);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .password-toggle input {
+            padding-right: 50px;
+        }
+        
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        
+        .toggle-btn:hover {
+            color: var(--primary-strong);
+            background: #f1f5f9;
+        }
+        
+        .signup-btn {
+            background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+        
+        .signup-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+        
+        .signup-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .auth-footer a {
+            color: var(--primary-strong);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        
+        .back-link:hover {
+            color: var(--primary-strong);
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .terms-checkbox input[type="checkbox"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        
+        .terms-checkbox a {
+            color: var(--primary-strong);
+            text-decoration: none;
+        }
+        
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 24px;
+            }
+            
+            .role-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <a href="landingPage.html" class="back-link">
+                ← Back to Home
+            </a>
+            
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join our platform to make a difference</p>
+            </div>
+            
+            <div class="role-selector">
+                <div class="role-option" data-role="user">
+                    <h3>User</h3>
+                    <p>Donor</p>
+                </div>
+                <div class="role-option" data-role="client">
+                    <h3>Client</h3>
+                    <p>Organization</p>
+                </div>
+                <div class="role-option" data-role="admin">
+                    <h3>Admin</h3>
+                    <p>Platform Admin</p>
+                </div>
+            </div>
+            
+            <div class="error-message" id="error-message"></div>
+            <div class="success-message" id="success-message"></div>
+            
+            <!-- User Signup Form -->
+            <form class="auth-form form-section" id="user-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-firstname">First Name</label>
+                        <input type="text" id="user-firstname" name="firstname" required placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-lastname">Last Name</label>
+                        <input type="text" id="user-lastname" name="lastname" required placeholder="Enter last name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-email">Email Address</label>
+                    <input type="email" id="user-email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-phone">Phone Number</label>
+                    <input type="tel" id="user-phone" name="phone" placeholder="Enter phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-password">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="user-password" name="password" required placeholder="Create a password">
+                        <button type="button" class="toggle-btn" data-target="user-password">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="user-confirm-password">Confirm Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="user-confirm-password" name="confirm-password" required placeholder="Confirm your password">
+                        <button type="button" class="toggle-btn" data-target="user-confirm-password">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="user-terms" required>
+                    <label for="user-terms">
+                        I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="signup-btn">Create User Account</button>
+            </form>
+            
+            <!-- Client Signup Form -->
+            <form class="auth-form form-section" id="client-form">
+                <div class="form-group">
+                    <label for="client-org-name">Organization Name</label>
+                    <input type="text" id="client-org-name" name="org-name" required placeholder="Enter organization name">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-firstname">Contact First Name</label>
+                        <input type="text" id="client-firstname" name="firstname" required placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-lastname">Contact Last Name</label>
+                        <input type="text" id="client-lastname" name="lastname" required placeholder="Enter last name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-email">Email Address</label>
+                    <input type="email" id="client-email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-phone">Phone Number</label>
+                    <input type="tel" id="client-phone" name="phone" required placeholder="Enter phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-org-type">Organization Type</label>
+                    <select id="client-org-type" name="org-type" required>
+                        <option value="">Select organization type</option>
+                        <option value="ngo">Non-Governmental Organization</option>
+                        <option value="charity">Charity</option>
+                        <option value="foundation">Foundation</option>
+                        <option value="community">Community Group</option>
+                        <option value="religious">Religious Organization</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-address">Address</label>
+                    <textarea id="client-address" name="address" placeholder="Enter organization address"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-website">Website (Optional)</label>
+                    <input type="url" id="client-website" name="website" placeholder="https://example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-password">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="client-password" name="password" required placeholder="Create a password">
+                        <button type="button" class="toggle-btn" data-target="client-password">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="client-confirm-password">Confirm Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="client-confirm-password" name="confirm-password" required placeholder="Confirm your password">
+                        <button type="button" class="toggle-btn" data-target="client-confirm-password">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="client-terms" required>
+                    <label for="client-terms">
+                        I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="signup-btn">Create Organization Account</button>
+            </form>
+            
+            <!-- Admin Signup Form -->
+            <form class="auth-form form-section" id="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="admin-firstname">First Name</label>
+                        <input type="text" id="admin-firstname" name="firstname" required placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-lastname">Last Name</label>
+                        <input type="text" id="admin-lastname" name="lastname" required placeholder="Enter last name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-email">Email Address</label>
+                    <input type="email" id="admin-email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-phone">Phone Number</label>
+                    <input type="tel" id="admin-phone" name="phone" required placeholder="Enter phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-department">Department</label>
+                    <select id="admin-department" name="department" required>
+                        <option value="">Select department</option>
+                        <option value="platform">Platform Management</option>
+                        <option value="support">User Support</option>
+                        <option value="finance">Finance</option>
+                        <option value="operations">Operations</option>
+                        <option value="security">Security</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="admin-password" name="password" required placeholder="Create a password">
+                        <button type="button" class="toggle-btn" data-target="admin-password">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-confirm-password">Confirm Password</label>
+                    <div class="password-toggle">
+                        <input type="password" id="admin-confirm-password" name="confirm-password" required placeholder="Confirm your password">
+                        <button type="button" class="toggle-btn" data-target="admin-confirm-password">👁️</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-admin-code">Admin Code</label>
+                    <input type="text" id="admin-admin-code" name="admin-code" required placeholder="Enter admin authorization code">
+                </div>
+                
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="admin-terms" required>
+                    <label for="admin-terms">
+                        I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="signup-btn">Create Admin Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Already have an account? <a href="loginpage.html">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Role selection
+        const roleOptions = document.querySelectorAll('.role-option');
+        const formSections = document.querySelectorAll('.form-section');
+        let selectedRole = null;
+
+        roleOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                roleOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedRole = option.dataset.role;
+                
+                // Show corresponding form
+                formSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(`${selectedRole}-form`).classList.add('active');
+            });
+        });
+
+        // Password toggles
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.dataset.target;
+                const input = document.getElementById(targetId);
+                const type = input.type === 'password' ? 'text' : 'password';
+                input.type = type;
+                btn.textContent = type === 'password' ? '👁️' : '🙈';
+            });
+        });
+
+        // Form submissions
+        const errorMessage = document.getElementById('error-message');
+        const successMessage = document.getElementById('success-message');
+
+        // User form
+        document.getElementById('user-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleSignup('user');
+        });
+
+        // Client form
+        document.getElementById('client-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleSignup('client');
+        });
+
+        // Admin form
+        document.getElementById('admin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleSignup('admin');
+        });
+
+        function handleSignup(role) {
+            const form = document.getElementById(`${role}-form`);
+            const submitBtn = form.querySelector('.signup-btn');
+            
+            // Validate form
+            if (!validateForm(form, role)) {
+                return;
+            }
+
+            // Simulate signup process
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+
+            setTimeout(() => {
+                // Store user data (in real app, this would be sent to server)
+                const userData = collectFormData(form, role);
+                localStorage.setItem(`${role}Account`, JSON.stringify(userData));
+                
+                showSuccess('Account created successfully! Redirecting to login...');
+                
+                setTimeout(() => {
+                    window.location.href = 'loginpage.html';
+                }, 2000);
+            }, 2000);
+        }
+
+        function validateForm(form, role) {
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    showError(`Please fill in ${input.previousElementSibling.textContent}`);
+                    isValid = false;
+                    return;
+                }
+            });
+
+            // Password validation
+            const password = form.querySelector('input[name="password"]');
+            const confirmPassword = form.querySelector('input[name="confirm-password"]');
+            
+            if (password.value !== confirmPassword.value) {
+                showError('Passwords do not match');
+                isValid = false;
+                return;
+            }
+
+            if (password.value.length < 6) {
+                showError('Password must be at least 6 characters long');
+                isValid = false;
+                return;
+            }
+
+            // Email validation
+            const email = form.querySelector('input[type="email"]');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                showError('Please enter a valid email address');
+                isValid = false;
+                return;
+            }
+
+            // Admin code validation
+            if (role === 'admin') {
+                const adminCode = document.getElementById('admin-admin-code');
+                if (adminCode.value !== 'ADMIN2024') {
+                    showError('Invalid admin authorization code');
+                    isValid = false;
+                    return;
+                }
+            }
+
+            return isValid;
+        }
+
+        function collectFormData(form, role) {
+            const formData = new FormData(form);
+            const data = {
+                role: role,
+                createdAt: new Date().toISOString()
+            };
+
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            return data;
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - Donation Platform</title>
+  
+    <style>
+        .client-container {
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        
+        .client-header {
+            background: var(--card);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .client-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .client-welcome {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .client-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .client-info h1 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+        
+        .client-info p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .client-nav {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .client-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .client-nav a:hover, .client-nav a.active {
+            color: #10b981;
+            background: #ecfdf5;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .logout-btn:hover {
+            filter: brightness(1.1);
+        }
+        
+        .client-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 8px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        
+        .stat-card .change {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .change.positive {
+            color: #10b981;
+        }
+        
+        .change.negative {
+            color: #ef4444;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        
+        .campaigns-section {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.25rem;
+        }
+        
+        .new-campaign-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .new-campaign-btn:hover {
+            background: #059669;
+        }
+        
+        .campaign-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+        }
+        
+        .campaign-item:hover {
+            border-color: #10b981;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+        }
+        
+        .campaign-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .campaign-title {
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+        }
+        
+        .campaign-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #ecfdf5;
+            color: #10b981;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-completed {
+            background: #e0e7ff;
+            color: #6366f1;
+        }
+        
+        .campaign-progress {
+            margin: 12px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #10b981;
+            transition: width 0.3s ease;
+        }
+        
+        .campaign-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        
+        .activity-section {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ecfdf5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #10b981;
+            font-size: 0.9rem;
+        }
+        
+        .activity-content h4 {
+            margin: 0 0 4px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .activity-content p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        
+        .quick-actions {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-top: 24px;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .action-btn {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover {
+            border-color: #10b981;
+            color: #10b981;
+        }
+        
+        .logout-action-btn {
+            background: #ef4444 !important;
+            color: white !important;
+            border-color: #ef4444 !important;
+        }
+        
+        .logout-action-btn:hover {
+            background: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .client-header-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .client-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="client-container">
+        <header class="client-header">
+            <div class="client-header-content">
+                <div class="client-welcome">
+                    <div class="client-avatar">O</div>
+                    <div class="client-info">
+                        <h1>Welcome back, Organization!</h1>
+                        <p>Manage your campaigns and track your impact</p>
+                    </div>
+                </div>
+                <div class="client-nav">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#">Campaigns</a>
+                    <a href="#">Donations</a>
+                    <a href="#">Reports</a>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="client-main">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Raised</h3>
+                    <div class="value">₹125,450</div>
+                    <div class="change positive">+12% this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Campaigns</h3>
+                    <div class="value">8</div>
+                    <div class="change positive">+2 new campaigns</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Donors</h3>
+                    <div class="value">1,247</div>
+                    <div class="change positive">+89 this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Success Rate</h3>
+                    <div class="value">94%</div>
+                    <div class="change positive">+3% improvement</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="campaigns-section">
+                    <div class="section-header">
+                        <h2>Your Campaigns</h2>
+                        <button class="new-campaign-btn">+ New Campaign</button>
+                    </div>
+                    
+                    <div class="campaign-item">
+                        <div class="campaign-header">
+                            <h3 class="campaign-title">Education for Rural Children</h3>
+                            <span class="campaign-status status-active">Active</span>
+                        </div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>₹45,000 of ₹60,000 raised</span>
+                            <span>75% complete</span>
+                        </div>
+                    </div>
+
+                    <div class="campaign-item">
+                        <div class="campaign-header">
+                            <h3 class="campaign-title">Medical Supplies Drive</h3>
+                            <span class="campaign-status status-active">Active</span>
+                        </div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>₹22,500 of ₹50,000 raised</span>
+                            <span>45% complete</span>
+                        </div>
+                    </div>
+
+                    <div class="campaign-item">
+                        <div class="campaign-header">
+                            <h3 class="campaign-title">Community Kitchen</h3>
+                            <span class="campaign-status status-completed">Completed</span>
+                        </div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>₹30,000 of ₹30,000 raised</span>
+                            <span>100% complete</span>
+                        </div>
+                    </div>
+
+                    <div class="campaign-item">
+                        <div class="campaign-header">
+                            <h3 class="campaign-title">Water Well Project</h3>
+                            <span class="campaign-status status-pending">Pending Review</span>
+                        </div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>₹0 of ₹25,000 raised</span>
+                            <span>0% complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon">💰</div>
+                            <div class="activity-content">
+                                <h4>New Donation</h4>
+                                <p>Anonymous donor gave ₹5,000 to Education for Rural Children</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">📈</div>
+                            <div class="activity-content">
+                                <h4>Campaign Milestone</h4>
+                                <p>Medical Supplies Drive reached 45% of goal</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-content">
+                                <h4>Campaign Completed</h4>
+                                <p>Community Kitchen successfully completed</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">👥</div>
+                            <div class="activity-content">
+                                <h4>New Donor</h4>
+                                <p>Priya Sharma joined as a monthly donor</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">📝</div>
+                            <div class="activity-content">
+                                <h4>Campaign Created</h4>
+                                <p>Water Well Project submitted for review</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <div class="section-header">
+                    <h2>Quick Actions</h2>
+                </div>
+                <div class="action-buttons">
+                    <a href="#" class="action-btn">
+                        <span>📊</span>
+                        Generate Report
+                    </a>
+                    <a href="#" class="action-btn">
+                        <span>📧</span>
+                        Send Update
+                    </a>
+                    <a href="#" class="action-btn">
+                        <span>📸</span>
+                        Add Photos
+                    </a>
+                    <a href="#" class="action-btn">
+                        <span>📋</span>
+                        View Analytics
+                    </a>
+                    <button class="action-btn logout-action-btn" onclick="logout()">
+                        <span>🚪</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+          <!-- Logo & Description -->
+          <div class="footer-section">
+            <div class="footer-logo">
+              <img src="./src/logo.png" alt="GiveTogether Logo">
+              <span>GiveTogether</span>
+            </div>
+            <p>Connecting hearts, building communities. Join us in making a lasting impact through transparent, verified charitable giving.</p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+      
+          <!-- Quick Links -->
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">How it Works</a></li>
+              <li><a href="#">Browse Campaigns</a></li>
+              <li><a href="#">Start Fundraising</a></li>
+              <li><a href="#">Success Stories</a></li>
+              <li><a href="#">Help Center</a></li>
+            </ul>
+          </div>
+      
+          <!-- For NGOs -->
+          <div class="footer-section">
+            <h4>For NGOs</h4>
+            <ul>
+              <li><a href="#">Register Organization</a></li>
+              <li><a href="#">Verification Process</a></li>
+              <li><a href="#">Best Practices</a></li>
+              <li><a href="#">Resources</a></li>
+              <li><a href="#">Partner Support</a></li>
+            </ul>
+          </div>
+      
+          <!-- Contact -->
+          <div class="footer-section">
+            <h4>Contact Us</h4>
+            <ul>
+              <li><a href="mailto:hello@givetogether.org">contact@lifelift.com</a></li>
+              <li>+91 9110372115</li>
+              <li>Guntur</li>
+            </ul>
+          </div>
+        </div>
+      
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+          <p>© 2025 GiveTogether. All rights reserved.</p>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </footer>
+
+    <script>
+        // Check if user is logged in as client
+        document.addEventListener('DOMContentLoaded', function() {
+            const userRole = localStorage.getItem('userRole');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (!userEmail || userRole !== 'client') {
+                alert('Please login as a client to access this dashboard.');
+                window.location.href = 'loginpage.html';
+                return;
+            }
+            
+            // Update welcome message with user email
+            const welcomeElement = document.querySelector('.client-info h1');
+            if (welcomeElement && userEmail) {
+                welcomeElement.textContent = `Welcome back, ${userEmail}!`;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'loginpage.html';
+        }
+
+        // Add interactivity to campaign items
+        document.querySelectorAll('.campaign-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const title = this.querySelector('.campaign-title').textContent;
+                alert(`Opening campaign: ${title}`);
+                // Here you would typically navigate to a detailed campaign page
+            });
+        });
+
+        // Add interactivity to action buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const action = this.textContent.trim();
+                alert(`Action: ${action}`);
+                // Here you would typically perform the specific action
+            });
+        });
+
+        // Add interactivity to new campaign button
+        document.querySelector('.new-campaign-btn').addEventListener('click', function() {
+            alert('Create new campaign functionality would open here');
+            // Here you would typically open a form to create a new campaign
+        });
+    </script>
+</body>
+</html>

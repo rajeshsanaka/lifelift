@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transaction History | HopeBridge</title>
+    <meta name="description" content="View your donation history on HopeBridge." />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <div class="navbar-wrap">
+      <div class="container navbar" role="navigation" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><img src="./src/logo.png"></div>
+          <span>HopeBridge</span>
+        </div>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <nav id="nav-menu" class="nav-links">
+          <a href="landingPage.html">Home</a>
+          <a href="donate.html">Donate</a>
+          <a href="history.html">Transaction History</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="faqs.html">FAQs</a>
+          <a href="donate.html" class="cta-btn">Donate Now</a>
+        </nav>
+      </div>
+    </div>
+
+    <section id="history" class="section">
+      <div class="container">
+        <h2>Transaction History</h2>
+        <p class="lead">Your recent donations appear here. This data is stored locally in your browser.</p>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="inline">
+            <label for="filter-text" style="font-weight:700;">Search</label>
+            <input id="filter-text" type="search" placeholder="Search by NGO, method, or email" style="flex:1; min-width: 220px;" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table aria-describedby="history-desc">
+            <caption id="history-desc" class="sr-only">A list of your donations with date, NGO, amount, method and status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">NGO</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Method</th>
+                <th scope="col">Email</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div class="footer-container">
+        <!-- Logo & Description -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="./src/logo.png" alt="GiveTogether Logo">
+            <span>GiveTogether</span>
+          </div>
+          <p>Connecting hearts, building communities. Join us in making a lasting impact through transparent, verified charitable giving.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+    
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">How it Works</a></li>
+            <li><a href="#">Browse Campaigns</a></li>
+            <li><a href="#">Start Fundraising</a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+    
+        <!-- For NGOs -->
+        <div class="footer-section">
+          <h4>For NGOs</h4>
+          <ul>
+            <li><a href="#">Register Organization</a></li>
+            <li><a href="#">Verification Process</a></li>
+            <li><a href="#">Best Practices</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Partner Support</a></li>
+          </ul>
+        </div>
+    
+        <!-- Contact -->
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:hello@givetogether.org">hello@givetogether.org</a></li>
+            <li>+1 (555) 123-4567</li>
+            <li>San Francisco, CA</li>
+          </ul>
+        </div>
+      </div>
+    
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p>© 2025 GiveTogether. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/app.js"></script>
+  </body>
+  </html>
+
+

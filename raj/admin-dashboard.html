@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Donation Platform</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .admin-container {
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        
+        .admin-header {
+            background: var(--card);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .admin-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .admin-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .admin-title h1 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .admin-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .admin-nav a:hover, .admin-nav a.active {
+            color: var(--primary-strong);
+            background: #eaf2ff;
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .logout-btn:hover {
+            filter: brightness(1.1);
+        }
+        
+        .admin-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-card h3 {
+            margin: 0 0 8px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0 0 8px;
+        }
+        
+        .stat-card .change {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .stat-card .change.positive {
+            color: var(--success);
+        }
+        
+        .stat-card .change.negative {
+            color: var(--danger);
+        }
+        
+        .admin-sections {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+        
+        .admin-section {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 1.25rem;
+        }
+        
+        .section-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-small:hover {
+            background: #f1f5f9;
+            border-color: var(--primary);
+        }
+        
+        .btn-primary-small {
+            background: var(--primary-strong);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary-small:hover {
+            filter: brightness(1.1);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .admin-table th {
+            background: #f8fafc;
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-suspended {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .recent-activity {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .activity-icon.donation {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .activity-icon.user {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-strong);
+        }
+        
+        .activity-icon.alert {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .activity-content h4 {
+            margin: 0 0 4px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .activity-content p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-strong);
+            box-shadow: var(--ring);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <div class="admin-title">
+                    <h1>Admin Dashboard</h1>
+                </div>
+                <nav class="admin-nav">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#users">Users</a>
+                    <a href="#donations">Donations</a>
+                    <a href="#organizations">Organizations</a>
+                    <a href="#settings">Settings</a>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <div class="value">1,247</div>
+                    <div class="change positive">+12% this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Donations</h3>
+                    <div class="value">₹45,892</div>
+                    <div class="change positive">+8% this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Organizations</h3>
+                    <div class="value">89</div>
+                    <div class="change positive">+3 this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Approvals</h3>
+                    <div class="value">12</div>
+                    <div class="change negative">+2 today</div>
+                </div>
+            </div>
+
+            <div class="admin-sections">
+                <!-- Main Content -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Recent Users</h2>
+                        <div class="section-actions">
+                            <button class="btn-small">Export</button>
+                            <button class="btn-small btn-primary-small">Add User</button>
+                        </div>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search users...">
+                        <button class="btn-small">Search</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td>User</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-01-15</td>
+                                    <td>
+                                        <button class="btn-small">Edit</button>
+                                        <button class="btn-small">Suspend</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>jane@charity.org</td>
+                                    <td>Client</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>2024-01-14</td>
+                                    <td>
+                                        <button class="btn-small">Approve</button>
+                                        <button class="btn-small">Reject</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Mike Johnson</td>
+                                    <td>mike@example.com</td>
+                                    <td>User</td>
+                                    <td><span class="status-badge status-suspended">Suspended</span></td>
+                                    <td>2024-01-10</td>
+                                    <td>
+                                        <button class="btn-small">Reactivate</button>
+                                        <button class="btn-small">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Wilson</td>
+                                    <td>sarah@foundation.org</td>
+                                    <td>Client</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>2024-01-08</td>
+                                    <td>
+                                        <button class="btn-small">Edit</button>
+                                        <button class="btn-small">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                        <button class="btn-small">View All</button>
+                    </div>
+
+                    <ul class="recent-activity">
+                        <li class="activity-item">
+                            <div class="activity-icon donation">💰</div>
+                            <div class="activity-content">
+                                <h4>New Donation</h4>
+                                <p>John Doe donated ₹100 to Education For All</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon user">👤</div>
+                            <div class="activity-content">
+                                <h4>New User Registration</h4>
+                                <p>Sarah Wilson joined as a client organization</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon alert">⚠️</div>
+                            <div class="activity-content">
+                                <h4>Account Suspended</h4>
+                                <p>Mike Johnson's account was suspended</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon donation">💰</div>
+                            <div class="activity-content">
+                                <h4>Large Donation</h4>
+                                <p>Anonymous donor gave ₹500 to Health Care Initiative</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon user">👤</div>
+                            <div class="activity-content">
+                                <h4>Organization Approved</h4>
+                                <p>Community Helpers NGO was approved</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if user is logged in as admin
+        function checkAdminAuth() {
+            const userRole = localStorage.getItem('userRole');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (!userRole || userRole !== 'admin' || !userEmail) {
+                alert('Access denied. Please login as admin.');
+                window.location.href = 'loginpage.html';
+                return;
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'loginpage.html';
+        }
+
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const tableRows = document.querySelectorAll('.admin-table tbody tr');
+            
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Table row actions
+        document.querySelectorAll('.admin-table .btn-small').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const action = this.textContent;
+                const row = this.closest('tr');
+                const userName = row.cells[0].textContent;
+                
+                switch(action) {
+                    case 'Edit':
+                        alert(`Edit user: ${userName}`);
+                        break;
+                    case 'Suspend':
+                        if (confirm(`Suspend user: ${userName}?`)) {
+                            alert('User suspended successfully');
+                        }
+                        break;
+                    case 'Approve':
+                        if (confirm(`Approve user: ${userName}?`)) {
+                            alert('User approved successfully');
+                        }
+                        break;
+                    case 'Reject':
+                        if (confirm(`Reject user: ${userName}?`)) {
+                            alert('User rejected successfully');
+                        }
+                        break;
+                    case 'Reactivate':
+                        if (confirm(`Reactivate user: ${userName}?`)) {
+                            alert('User reactivated successfully');
+                        }
+                        break;
+                    case 'Delete':
+                        if (confirm(`Delete user: ${userName}? This action cannot be undone.`)) {
+                            alert('User deleted successfully');
+                        }
+                        break;
+                    case 'View':
+                        alert(`View details for: ${userName}`);
+                        break;
+                }
+            });
+        });
+
+        // Navigation
+        document.querySelectorAll('.admin-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.admin-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // In a real app, this would load different content
+                alert(`Loading ${this.textContent} section...`);
+            });
+        });
+
+        // Export functionality
+        document.querySelector('.section-actions .btn-small').addEventListener('click', function() {
+            alert('Exporting user data...');
+        });
+
+        // Add user functionality
+        document.querySelector('.btn-primary-small').addEventListener('click', function() {
+            alert('Opening add user form...');
+        });
+
+        // Initialize
+        checkAdminAuth();
+    </script>
+</body>
+</html>
